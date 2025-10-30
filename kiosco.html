@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiosco Ceferino - Sistema de Gestión</title>
+    <style>
+        :root {
+            --primary-violet: #6A0DAD;
+            --secondary-violet: #8A2BE2;
+            --light-violet: #E6E6FA;
+            --accent-color: #FFD700;
+            --dark-text: #333333;
+            --light-text: #FFFFFF;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --gray-bg: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--gray-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-violet), var(--secondary-violet));
+            color: var(--light-text);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.2rem;
+        }
+        
+        .logo p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .date-display {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        /* Form Section */
+        .form-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-section h2 {
+            color: var(--primary-violet);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-violet);
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--secondary-violet);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(138, 43, 226, 0.2);
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-violet);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-violet);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #218838;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+        
+        /* Inventory Section */
+        .inventory-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-header h2 {
+            color: var(--primary-violet);
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .search-box input {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 200px;
+        }
+        
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .inventory-table th {
+            background-color: var(--light-violet);
+            color: var(--primary-violet);
+            text-align: left;
+            padding: 1rem;
+            font-weight: 600;
+        }
+        
+        .inventory-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .inventory-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .low-stock {
+            color: var(--danger-color);
+            font-weight: 600;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .action-btn {
+            padding: 0.3rem 0.6rem;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            color: var(--primary-violet);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary-violet);
+        }
+        
+        .total-value {
+            color: var(--success-color);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-violet);
+            color: var(--light-text);
+            padding: 1.5rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-header h3 {
+            color: var(--primary-violet);
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-text);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .stats-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+            
+            .inventory-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Kiosco Ceferino</h1>
+                    <p>Sistema de Gestión de Inventario</p>
+                </div>
+                <div class="date-display" id="current-date"></div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="stats-section">
+            <div class="stat-card">
+                <h3>Total de Artículos</h3>
+                <div class="stat-value" id="total-items">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Valor Total del Inventario</h3>
+                <div class="stat-value total-value" id="total-value">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <h3>Artículos con Stock Bajo</h3>
+                <div class="stat-value" id="low-stock-items">0</div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="form-section">
+                <h2>Agregar Nuevo Artículo</h2>
+                <form id="add-item-form">
+                    <div class="form-group">
+                        <label for="item-name">Nombre del Artículo</label>
+                        <input type="text" id="item-name" placeholder="Ej. Golosinas, Maquillaje, Anteojos..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-category">Categoría</label>
+                        <select id="item-category" required>
+                            <option value="">Seleccionar categoría</option>
+                            <option value="golosinas">Golosinas</option>
+                            <option value="maquillaje">Maquillaje</option>
+                            <option value="anteojos">Anteojos</option>
+                            <option value="peluches">Peluches</option>
+                            <option value="juguetes">Juguetes</option>
+                            <option value="bebidas">Bebidas</option>
+                            <option value="snacks">Snacks</option>
+                            <option value="otros">Otros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-quantity">Cantidad</label>
+                        <input type="number" id="item-quantity" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-price">Precio Unitario ($)</label>
+                        <input type="number" id="item-price" min="0.01" step="0.01" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Agregar al Inventario</button>
+                </form>
+            </div>
+            
+            <div class="inventory-section">
+                <div class="section-header">
+                    <h2>Inventario Actual</h2>
+                    <div class="search-box">
+                        <input type="text" id="search-item" placeholder="Buscar artículo...">
+                        <button class="btn btn-primary" id="search-btn">Buscar</button>
+                    </div>
+                </div>
+                
+                <table class="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Artículo</th>
+                            <th>Categoría</th>
+                            <th>Cantidad</th>
+                            <th>Precio</th>
+                            <th>Valor Total</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-table-body">
+                        <!-- Los artículos se cargarán aquí dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para registrar venta -->
+    <div class="modal" id="sale-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Registrar Venta</h3>
+                <button class="close-btn" id="close-sale-modal">&times;</button>
+            </div>
+            <form id="sale-form">
+                <div class="form-group">
+                    <label for="sale-item-name">Artículo</label>
+                    <input type="text" id="sale-item-name" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="sale-item-stock">Stock Disponible</label>
+                    <input type="number" id="sale-item-stock" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="sale-quantity">Cantidad a Vender</label>
+                    <input type="number" id="sale-quantity" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="sale-total">Total de la Venta</label>
+                    <input type="text" id="sale-total" readonly>
+                </div>
+                <button type="submit" class="btn btn-success">Confirmar Venta</button>
+            </form>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Kiosco Ceferino - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        // Variables globales
+        let inventory = JSON.parse(localStorage.getItem('kioscoCeferinoInventory')) || [];
+        let currentSaleItem = null;
+        
+        // Elementos del DOM
+        const currentDateElement = document.getElementById('current-date');
+        const totalItemsElement = document.getElementById('total-items');
+        const totalValueElement = document.getElementById('total-value');
+        const lowStockItemsElement = document.getElementById('low-stock-items');
+        const addItemForm = document.getElementById('add-item-form');
+        const inventoryTableBody = document.getElementById('inventory-table-body');
+        const searchItemInput = document.getElementById('search-item');
+        const searchBtn = document.getElementById('search-btn');
+        const saleModal = document.getElementById('sale-modal');
+        const closeSaleModalBtn = document.getElementById('close-sale-modal');
+        const saleForm = document.getElementById('sale-form');
+        const saleItemNameInput = document.getElementById('sale-item-name');
+        const saleItemStockInput = document.getElementById('sale-item-stock');
+        const saleQuantityInput = document.getElementById('sale-quantity');
+        const saleTotalInput = document.getElementById('sale-total');
+        
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDate();
+            updateStats();
+            renderInventory();
+            
+            // Event Listeners
+            addItemForm.addEventListener('submit', handleAddItem);
+            searchBtn.addEventListener('click', handleSearch);
+            closeSaleModalBtn.addEventListener('click', closeSaleModal);
+            saleForm.addEventListener('submit', handleSale);
+            saleQuantityInput.addEventListener('input', updateSaleTotal);
+            
+            // Cerrar modal al hacer clic fuera de él
+            window.addEventListener('click', function(event) {
+                if (event.target === saleModal) {
+                    closeSaleModal();
+                }
+            });
+        });
+        
+        // Funciones
+        function updateDate() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            currentDateElement.textContent = now.toLocaleDateString('es-ES', options);
+        }
+        
+        function updateStats() {
+            const totalItems = inventory.reduce((sum, item) => sum + item.quantity, 0);
+            const totalValue = inventory.reduce((sum, item) => sum + (item.quantity * item.price), 0);
+            const lowStockItems = inventory.filter(item => item.quantity < 5).length;
+            
+            totalItemsElement.textContent = totalItems;
+            totalValueElement.textContent = `$${totalValue.toFixed(2)}`;
+            lowStockItemsElement.textContent = lowStockItems;
+        }
+        
+        function renderInventory(filteredInventory = null) {
+            const itemsToRender = filteredInventory || inventory;
+            inventoryTableBody.innerHTML = '';
+            
+            if (itemsToRender.length === 0) {
+                inventoryTableBody.innerHTML = '<tr><td colspan="6" style="text-align: center;">No hay artículos en el inventario</td></tr>';
+                return;
+            }
+            
+            itemsToRender.forEach((item, index) => {
+                const row = document.createElement('tr');
+                const totalValue = item.quantity * item.price;
+                const lowStockClass = item.quantity < 5 ? 'low-stock' : '';
+                
+                row.innerHTML = `
+                    <td>${item.name}</td>
+                    <td>${item.category}</td>
+                    <td class="${lowStockClass}">${item.quantity}</td>
+                    <td>$${item.price.toFixed(2)}</td>
+                    <td>$${totalValue.toFixed(2)}</td>
+                    <td class="actions">
+                        <button class="action-btn btn-success" onclick="openSaleModal(${index})">Vender</button>
+                        <button class="action-btn btn-primary" onclick="editItem(${index})">Editar</button>
+                        <button class="action-btn btn-danger" onclick="deleteItem(${index})">Eliminar</button>
+                    </td>
+                `;
+                
+                inventoryTableBody.appendChild(row);
+            });
+        }
+        
+        function handleAddItem(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('item-name').value;
+            const category = document.getElementById('item-category').value;
+            const quantity = parseInt(document.getElementById('item-quantity').value);
+            const price = parseFloat(document.getElementById('item-price').value);
+            
+            // Verificar si el artículo ya existe
+            const existingItemIndex = inventory.findIndex(item => 
+                item.name.toLowerCase() === name.toLowerCase() && 
+                item.category === category
+            );
+            
+            if (existingItemIndex !== -1) {
+                // Si existe, actualizar la cantidad
+                inventory[existingItemIndex].quantity += quantity;
+            } else {
+                // Si no existe, agregar nuevo artículo
+                inventory.push({
+                    name,
+                    category,
+                    quantity,
+                    price
+                });
+            }
+            
+            // Guardar en localStorage
+            localStorage.setItem('kioscoCeferinoInventory', JSON.stringify(inventory));
+            
+            // Actualizar la interfaz
+            updateStats();
+            renderInventory();
+            
+            // Limpiar el formulario
+            addItemForm.reset();
+            
+            // Mostrar mensaje de éxito
+            alert('Artículo agregado al inventario correctamente');
+        }
+        
+        function handleSearch() {
+            const searchTerm = searchItemInput.value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                renderInventory();
+                return;
+            }
+            
+            const filteredInventory = inventory.filter(item => 
+                item.name.toLowerCase().includes(searchTerm) || 
+                item.category.toLowerCase().includes(searchTerm)
+            );
+            
+            renderInventory(filteredInventory);
+        }
+        
+        function openSaleModal(index) {
+            currentSaleItem = index;
+            const item = inventory[index];
+            
+            saleItemNameInput.value = item.name;
+            saleItemStockInput.value = item.quantity;
+            saleQuantityInput.value = 1;
+            saleQuantityInput.max = item.quantity;
+            updateSaleTotal();
+            
+            saleModal.style.display = 'flex';
+        }
+        
+        function closeSaleModal() {
+            saleModal.style.display = 'none';
+            currentSaleItem = null;
+            saleForm.reset();
+        }
+        
+        function updateSaleTotal() {
+            if (currentSaleItem !== null) {
+                const quantity = parseInt(saleQuantityInput.value) || 0;
+                const item = inventory[currentSaleItem];
+                const total = quantity * item.price;
+                
+                saleTotalInput.value = `$${total.toFixed(2)}`;
+            }
+        }
+        
+        function handleSale(e) {
+            e.preventDefault();
+            
+            if (currentSaleItem === null) return;
+            
+            const quantity = parseInt(saleQuantityInput.value);
+            const item = inventory[currentSaleItem];
+            
+            if (quantity > item.quantity) {
+                alert('No hay suficiente stock para realizar esta venta');
+                return;
+            }
+            
+            // Actualizar la cantidad
+            item.quantity -= quantity;
+            
+            // Si la cantidad llega a 0, eliminar el artículo
+            if (item.quantity === 0) {
+                inventory.splice(currentSaleItem, 1);
+            }
+            
+            // Guardar en localStorage
+            localStorage.setItem('kioscoCeferinoInventory', JSON.stringify(inventory));
+            
+            // Actualizar la interfaz
+            updateStats();
+            renderInventory();
+            
+            // Cerrar el modal
+            closeSaleModal();
+            
+            // Mostrar mensaje de éxito
+            alert(`Venta registrada correctamente. Total: $${(quantity * item.price).toFixed(2)}`);
+        }
+        
+        function editItem(index) {
+            const item = inventory[index];
+            
+            const newName = prompt('Nuevo nombre del artículo:', item.name);
+            if (newName === null) return;
+            
+            const newCategory = prompt('Nueva categoría:', item.category);
+            if (newCategory === null) return;
+            
+            const newQuantity = parseInt(prompt('Nueva cantidad:', item.quantity));
+            if (isNaN(newQuantity)) return;
+            
+            const newPrice = parseFloat(prompt('Nuevo precio:', item.price));
+            if (isNaN(newPrice)) return;
+            
+            // Actualizar el artículo
+            item.name = newName;
+            item.category = newCategory;
+            item.quantity = newQuantity;
+            item.price = newPrice;
+            
+            // Guardar en localStorage
+            localStorage.setItem('kioscoCeferinoInventory', JSON.stringify(inventory));
+            
+            // Actualizar la interfaz
+            updateStats();
+            renderInventory();
+            
+            alert('Artículo actualizado correctamente');
+        }
+        
+        function deleteItem(index) {
+            if (confirm('¿Estás seguro de que quieres eliminar este artículo?')) {
+                inventory.splice(index, 1);
+                
+                // Guardar en localStorage
+                localStorage.setItem('kioscoCeferinoInventory', JSON.stringify(inventory));
+                
+                // Actualizar la interfaz
+                updateStats();
+                renderInventory();
+                
+                alert('Artículo eliminado correctamente');
+            }
+        }
+    </script>
+</body>
+</html>
